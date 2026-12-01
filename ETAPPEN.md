@@ -16,7 +16,7 @@ Etappe 4 ist damit das spielbare Minimum.
 
 ## Etappe 0: Setup und Modelltest
 
-**Ziel:** Technische Grundlage steht, die grössten Risiken (Modell auf Deutsch, WebGPU, Schul-Laptops) sind früh geprüft.
+**Ziel:** Technische Grundlage steht, die grössten Risiken (Modell bleibt in der Rolle, WebGPU, Schul-Laptops) sind früh geprüft.
 
 | Aufgabe | Wer |
 | --- | --- |
@@ -24,12 +24,12 @@ Etappe 4 ist damit das spielbare Minimum.
 | UI-Framework festlegen | Beide |
 | Leere Seite automatisch auf GitHub Pages veröffentlichen | Arthihan |
 | WebLLM einbinden, 2 bis 3 kleine Modelle laden | Arthihan |
-| Test-Rollenspiel auf Deutsch schreiben, mit dem die Modelle verglichen werden | Nicola |
-| Modelle vergleichen: Deutsch, bleibt in der Rolle, Geschwindigkeit | Beide |
+| Test-Rollenspiel auf Englisch schreiben, mit dem die Modelle verglichen werden | Nicola |
+| Modelle vergleichen: Qualität auf Englisch, bleibt in der Rolle, Geschwindigkeit | Beide |
 | Auf den Schul-Laptops testen: WebGPU vorhanden, Ladezeit, Antwortzeit | Beide |
 | Modell auswählen und Entscheidung kurz festhalten | Beide |
 
-**Fertig, wenn:** Die Webseite ist online, ein Modell antwortet im Browser auf Deutsch, und wir wissen, ob es auf den Schul-Laptops läuft.
+**Fertig, wenn:** Die Webseite ist online, ein Modell antwortet im Browser auf Englisch, und wir wissen, ob es auf den Schul-Laptops läuft.
 
 ---
 

@@ -16,6 +16,7 @@ Das Sprachmodell läuft lokal im Browser (WebLLM mit WebGPU). Kein Server, keine
 
 ## Technik
 
+- Spielsprache: Englisch (Texte, Fälle und Antworten der Figuren)
 - TypeScript
 - React mit Vite
 - WebLLM mit WebGPU (Modell wird am Anfang getestet)
