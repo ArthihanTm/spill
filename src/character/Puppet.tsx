@@ -8,10 +8,15 @@ export interface PuppetProps {
   expression: Expression
   state: PuppetState
   blinking: boolean
+  /** Placement when nested inside another svg (the scene). */
+  x?: number
+  y?: number
+  width?: number
+  height?: number
 }
 
 /** A paper puppet assembled from the parts kit. */
-export function Puppet({ look, expression, state, blinking }: PuppetProps) {
+export function Puppet({ look, expression, state, blinking, x, y, width, height }: PuppetProps) {
   // Parts are plain render functions without hooks, so they are called, not mounted.
   const parts = { expression, blinking }
   const draw = (kind: PartKind, id: string) => resolvePart(kind, id)(parts)
@@ -26,6 +31,10 @@ export function Puppet({ look, expression, state, blinking }: PuppetProps) {
     <svg
       className="puppet"
       viewBox="0 0 200 240"
+      x={x}
+      y={y}
+      width={width}
+      height={height}
       data-state={state}
       data-expression={expression}
       style={style}

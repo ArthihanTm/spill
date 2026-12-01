@@ -1,0 +1,39 @@
+.scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.scene__rain {
+  animation: scene-rain 1.1s linear infinite;
+}
+@keyframes scene-rain {
+  from {
+    transform: translateY(-40px);
+  }
+  to {
+    transform: translateY(40px);
+  }
+}
+
+.scene__lamp {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: scene-swing 6s ease-in-out infinite;
+}
+@keyframes scene-swing {
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+.no-ambient .scene__rain,
+.no-ambient .scene__lamp {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene__rain,
+  .scene__lamp {
+    animation: none;
+  }
+}
