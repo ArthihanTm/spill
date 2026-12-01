@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import type { CharacterLook, Expression, PuppetState } from './types'
+import type { CharacterLook, Expression, PartKind, PuppetState } from './types'
 import { resolvePart } from './parts'
 
 export interface PuppetProps {
@@ -11,13 +11,9 @@ export interface PuppetProps {
 
 /** A paper puppet assembled from the parts kit. */
 export function Puppet({ look, expression, state, blinking }: PuppetProps) {
-  const Body = resolvePart('body', look.body)
-  const Head = resolvePart('head', look.head)
-  const Hair = resolvePart('hair', look.hair)
-  const Eyes = resolvePart('eyes', look.eyes)
-  const Brows = resolvePart('brows', 'default')
-  const Jaw = resolvePart('jaw', look.jaw)
+  // Parts are plain render functions without hooks, so they are called, not mounted.
   const parts = { expression, blinking }
+  const draw = (kind: PartKind, id: string) => resolvePart(kind, id)(parts)
   const style = {
     '--skin': look.colors.skin,
     '--hair': look.colors.hair,
@@ -35,19 +31,16 @@ export function Puppet({ look, expression, state, blinking }: PuppetProps) {
       aria-hidden="true"
     >
       <g className="puppet__figure">
-        <Body {...parts} />
+        {draw('body', look.body)}
         <rect x="66" y="128" width="68" height="18" fill="#3B1F1F" />
-        <Head {...parts} />
-        <Hair {...parts} />
-        <Eyes {...parts} />
-        <Brows {...parts} />
-        {look.accessories.map((id) => {
-          const Accessory = resolvePart('accessory', id)
-          return <Accessory key={id} {...parts} />
-        })}
-        <g className="puppet__jaw">
-          <Jaw {...parts} />
-        </g>
+        {draw('head', look.head)}
+        {draw('hair', look.hair)}
+        {draw('eyes', look.eyes)}
+        {draw('brows', 'default')}
+        {look.accessories.map((id) => (
+          <g key={id}>{draw('accessory', id)}</g>
+        ))}
+        <g className="puppet__jaw">{draw('jaw', look.jaw)}</g>
         <path className="puppet__sweat" d="M154 84 Q148 96 154 99 Q160 96 154 84Z" fill="#7FB3D0" />
       </g>
       <g className="puppet__bang">
