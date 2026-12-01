@@ -28,6 +28,23 @@ function reachableStates(caseData: Case, start: GameState = createGameState(case
   return [...seen.values()]
 }
 
+/**
+ * Facts of the solution that no innocent character may know, per case.
+ * Checked against everything an innocent's prompt can contain (knowledge, secrets, lies, state prompts).
+ * Every case needs an entry, so a new case cannot skip this check.
+ */
+const forbiddenForInnocents: Record<string, RegExp[]> = {
+  'ashford-emerald': [
+    /1952/,
+    /hollow/i,
+    /(inside|into|in) (his|the) (walking )?(cane|stick)/i,
+    /\b(Victor|Hale)\b[^.]*\b(stole|steals|took the necklace|takes the necklace|open(ed|s) the safe|hid(es)? the necklace)/i,
+    /\b(Victor|Hale)\b[^.]*\b(watched|saw)\b[^.]*\bcode\b/i,
+    /bankrupt/i,
+    /promised the emerald/i,
+  ],
+}
+
 describe.each(cases.map((c) => [c.id, c] as const))('case %s', (_, caseData) => {
   const characterIds = caseData.characters.map((c) => c.id)
   const evidenceIds = caseData.evidence.map((e) => e.id)
@@ -71,6 +88,18 @@ describe.each(cases.map((c) => [c.id, c] as const))('case %s', (_, caseData) => 
     }
     expect(characterIds).toContain(caseData.solution.culprit)
     for (const e of caseData.solution.requiredEvidence) expect(evidenceIds).toContain(e)
+  })
+
+  it('keeps the solution away from every innocent character', () => {
+    const facts = forbiddenForInnocents[caseData.id]
+    expect(facts, 'add forbiddenForInnocents for this case').toBeDefined()
+    const textOf = (id: string) => JSON.stringify(caseData.characters.find((c) => c.id === id))
+    // The facts must describe this case: each one has to appear in the solution itself.
+    const solutionText = JSON.stringify(caseData.solution)
+    for (const fact of facts) expect(solutionText, `solution does not mention ${fact}`).toMatch(fact)
+    for (const id of characterIds.filter((c) => c !== caseData.solution.culprit)) {
+      for (const fact of facts) expect(textOf(id), `${id} knows ${fact}`).not.toMatch(fact)
+    }
   })
 
   it('has a resolution text for every innocent character and none for the culprit', () => {
