@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { CharacterLook, Expression, PartKind, PuppetState } from './types'
 import { resolvePart } from './parts'
+import './puppet.css'
 
 export interface PuppetProps {
   look: CharacterLook
