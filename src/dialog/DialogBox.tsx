@@ -19,7 +19,7 @@ export function DialogBox({ speaker, text, streaming }: DialogBoxProps) {
   return (
     <section className="dialog">
       <div className="dialog__speaker">{speaker.toUpperCase()}</div>
-      <div className="dialog__text" ref={textRef} aria-live="polite">
+      <div className="dialog__text" ref={textRef} aria-live="polite" aria-busy={streaming}>
         {text}
         {streaming && (
           <span className="dialog__caret" aria-hidden="true">

@@ -36,6 +36,7 @@ function App({ makeStream = (t) => fakeStream(t) }: AppProps) {
   useEffect(() => () => clearTimeout(shockTimer.current), [])
 
   const switchTo = (id: string) => {
+    if (id === activeId) return
     clearTimeout(shockTimer.current)
     setShocked(false)
     setStream(null)

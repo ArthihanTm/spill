@@ -85,6 +85,14 @@ describe('App', () => {
     await waitFor(() => expect(dialogText()).toBe(oduya.answers[0]), { timeout: 3000 })
   })
 
+  it('keeps the answer when the already active tab is clicked', async () => {
+    const { ask, user, dialogText } = setup()
+    await ask('Where were you?')
+    await waitFor(() => expect(dialogText()).toBe(hale.answers[0]))
+    await user.click(screen.getByRole('tab', { name: hale.name }))
+    expect(dialogText()).toBe(hale.answers[0])
+  })
+
   it('switches ambient effects off with the checkbox', async () => {
     const { user, container } = setup()
     await user.click(screen.getByRole('checkbox', { name: 'Ambient effects' }))

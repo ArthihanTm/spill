@@ -15,6 +15,14 @@ describe('DialogBox', () => {
     expect(text).toHaveTextContent('Doing my rounds.')
   })
 
+  it('marks the text busy while streaming so screen readers wait for the full answer', () => {
+    const { container, rerender } = render(<DialogBox speaker="Hale" text="Doing" streaming />)
+    const text = container.querySelector('.dialog__text')!
+    expect(text).toHaveAttribute('aria-busy', 'true')
+    rerender(<DialogBox speaker="Hale" text="Doing my rounds." streaming={false} />)
+    expect(text).toHaveAttribute('aria-busy', 'false')
+  })
+
   it('shows a caret only while streaming', () => {
     const { container, rerender } = render(<DialogBox speaker="Hale" text="Doing" streaming />)
     expect(container.querySelector('.dialog__caret')).not.toBeNull()
