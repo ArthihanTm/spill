@@ -185,6 +185,11 @@
           "id": "explains_email",
           "description": "Shown the buyer's email. Claims it is about a different emerald brooch.",
           "prompt": "You have been shown the torn email about a private sale of an emerald piece. You claim it is about an emerald brooch you are selling for another client, nothing to do with Margaret. This is a lie. You are now visibly nervous: you become stiff and over-polite, but you still deny everything."
+        },
+        {
+          "id": "explains_both",
+          "description": "Shown the cufflink after the email. Admits it is his, still nervous.",
+          "prompt": "After the email you have now also been shown your silver cufflink engraved 'V.H.' that was found under the study desk. You admit it is yours and claim you lost it at about 16:00 when you went into the study to admire Margaret's paintings. This is a lie. You stay nervous, stiff and over-polite, and you still deny everything."
         }
       ]
     },
@@ -306,6 +311,14 @@
       "requiresState": ["default"],
       "setState": "explains_cufflink",
       "reaction": "Victor smiles politely and holds out his hand for the cufflink. 'Ah. I wondered where that had gone.'"
+    },
+    {
+      "id": "victor_cufflink_late",
+      "evidence": "cufflink",
+      "character": "victor",
+      "requiresState": ["explains_email"],
+      "setState": "explains_both",
+      "reaction": "Victor's smile is thinner this time. He takes the cufflink without looking at it. 'Mine, yes. I lost it this afternoon.'"
     },
     {
       "id": "victor_email",

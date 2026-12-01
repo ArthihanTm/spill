@@ -5,11 +5,10 @@ import { presentEvidence } from './rules'
 import { createGameState, type GameState } from './state'
 import type { Case } from './types'
 
-/** Explores every reachable game state by showing every found evidence to every character. */
-function reachableStates(caseData: Case): GameState[] {
+/** Explores every game state reachable from `start` by showing every found evidence to every character. */
+function reachableStates(caseData: Case, start: GameState = createGameState(caseData)): GameState[] {
   const key = (s: GameState) =>
     JSON.stringify([[...s.foundEvidence].sort(), s.characterStates, [...s.firedRules].sort()])
-  const start = createGameState(caseData)
   const seen = new Map([[key(start), start]])
   const queue = [start]
   while (queue.length > 0) {
@@ -86,6 +85,24 @@ describe.each(cases.map((c) => [c.id, c] as const))('case %s', (_, caseData) => 
     for (const c of caseData.characters) {
       const reached = new Set(states.map((s) => s.characterStates[c.id]))
       expect([...reached].sort(), c.id).toEqual(statesOf(c.id).sort())
+    }
+  })
+
+  it('has no dead ends: evidence a character reacts to keeps a reaction in every order', () => {
+    // Rules for the same character and evidence are alternatives for different states.
+    // Until one of them has fired, at least one must still be able to fire.
+    const pairs = new Map<string, string[]>()
+    for (const r of caseData.rules) {
+      const k = `${r.character}/${r.evidence}`
+      pairs.set(k, [...(pairs.get(k) ?? []), r.id])
+    }
+    for (const state of reachableStates(caseData)) {
+      const later = reachableStates(caseData, state)
+      for (const [pair, ruleIds] of pairs) {
+        if (ruleIds.some((id) => state.firedRules.includes(id))) continue
+        const canReact = later.some((s) => ruleIds.some((id) => s.firedRules.includes(id)))
+        expect(canReact, `${pair} after [${state.firedRules.join(', ')}]`).toBe(true)
+      }
     }
   })
 

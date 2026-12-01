@@ -73,13 +73,23 @@ describe('evidence rules', () => {
     expect(r.newCharacterState).toBe('explains_email')
   })
 
-  it('cufflink after the email does not take Victor back to the cufflink story', () => {
+  it('cufflink after the email: Victor admits it but stays nervous, no way back to the calm story', () => {
     const state = play([
       ['clara', 'cufflink'],
       ['victor', 'buyer_email'],
     ])
     const r = presentEvidence(caseData, state, 'victor', 'cufflink')
-    expect(r.rule).toBeNull()
+    expect(r.rule?.id).toBe('victor_cufflink_late')
+    expect(r.state.characterStates.victor).toBe('explains_both')
+  })
+
+  it('email after the cufflink: Victor gets nervous about the email', () => {
+    const state = play([
+      ['victor', 'cufflink'],
+      ['clara', 'cufflink'],
+    ])
+    expect(state.characterStates.victor).toBe('explains_cufflink')
+    const r = presentEvidence(caseData, state, 'victor', 'buyer_email')
     expect(r.state.characterStates.victor).toBe('explains_email')
   })
 
