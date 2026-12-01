@@ -8,7 +8,7 @@ export type EvidenceId = string
 export type StateId = string
 
 export interface Case {
-  /** Unique, URL-friendly id, e.g. "ashford-necklace". */
+  /** Unique, URL-friendly id, e.g. "ashford-emerald". */
   id: string
   title: string
   intro: CaseIntro
@@ -76,7 +76,7 @@ export interface CharacterState {
   id: StateId
   /** For authors: what this state means. */
   description: string
-  /** Added to the character's prompt while they are in this state. Empty for the initial state. */
+  /** Added to the character's prompt once they reach this state, and kept after later states (see `statePrompts`). Empty for the initial state. */
   prompt: string
 }
 

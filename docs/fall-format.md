@@ -19,7 +19,7 @@ Alle Texte im Fall sind auf **Englisch**, weil das die Spielsprache ist.
 
 ```jsonc
 {
-  "id": "ashford-necklace",
+  "id": "ashford-emerald",
   "title": "The Ashford Emerald",
   "intro": { "setting": "...", "crime": "...", "task": "..." },
   "characters": [ /* Figur, siehe unten */ ],
@@ -46,7 +46,7 @@ Darf die Lösung nicht verraten.
 | `secrets` | Was die Figur weiss, aber nicht von sich aus sagt (siehe unten). |
 | `lies` | Was die Figur falsch behauptet, und ab welchem Zustand sie damit aufhört. |
 | `initialState` | Zustand am Anfang, muss in `states` vorkommen. |
-| `states` | Mögliche Zustände. `prompt` wird in diesem Zustand an den Prompt der Figur angehängt. |
+| `states` | Mögliche Zustände. Sobald die Figur einen Zustand erreicht, wird sein `prompt` an ihren Prompt angehängt und bleibt auch in späteren Zuständen drin (`statePrompts`). So vergisst die Figur nicht, was sie schon zugegeben hat. |
 
 **Geheimnis (`secrets[]`)**
 

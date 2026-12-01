@@ -77,6 +77,13 @@ export function presentEvidence(
         newCharacterState === null
           ? state.characterStates
           : { ...state.characterStates, [characterId]: newCharacterState },
+      reachedStates:
+        newCharacterState === null || state.reachedStates[characterId]?.includes(newCharacterState)
+          ? state.reachedStates
+          : {
+              ...state.reachedStates,
+              [characterId]: [...(state.reachedStates[characterId] ?? []), newCharacterState],
+            },
       firedRules: [...state.firedRules, rule.id],
     },
     rule,
