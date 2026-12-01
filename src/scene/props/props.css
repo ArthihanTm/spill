@@ -1,0 +1,47 @@
+.smoke,
+.coffee__steam {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  animation: prop-rise 3.2s ease-in infinite;
+}
+.smoke--late,
+.coffee__steam--late {
+  animation-delay: 1.6s;
+}
+@keyframes prop-rise {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-46px) scaleX(1.6);
+    opacity: 0;
+  }
+}
+
+/* Glow: fill change on a 3 px element is cheap enough. */
+.cigarette__tip {
+  animation: prop-glow 2.4s ease-in-out infinite;
+}
+@keyframes prop-glow {
+  50% {
+    fill: #f7b75a;
+  }
+}
+
+.no-ambient .smoke,
+.no-ambient .coffee__steam,
+.no-ambient .cigarette__tip {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .smoke,
+  .coffee__steam,
+  .cigarette__tip {
+    animation: none;
+  }
+}
