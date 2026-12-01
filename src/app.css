@@ -1,0 +1,92 @@
+.app {
+  max-width: 960px;
+  margin: 24px auto;
+  background: var(--ink);
+  font-family: var(--font-type);
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 0 12px;
+}
+
+.app__tabs {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px 0;
+}
+
+.app__tab {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 12px;
+  border: none;
+  background: #3a332c;
+  color: #cdbfa8;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%);
+}
+.app__tab[aria-selected='true'] {
+  background: var(--paper);
+  color: #2b2118;
+}
+.app__tab--evidence {
+  margin-left: auto;
+  background: var(--red);
+  color: var(--paper);
+  cursor: default;
+}
+
+.app .dialog,
+.app__ask,
+.app__ambient {
+  margin: 0 10px;
+}
+
+.app__ask {
+  display: flex;
+  gap: 8px;
+}
+
+.app__input {
+  flex: 1;
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 10px;
+  border: none;
+  background: var(--paper);
+  color: #2b2118;
+}
+.app__input::placeholder {
+  color: #6b5b40;
+}
+
+.app__button {
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--dialog-border);
+  background: #3a332c;
+  color: var(--paper);
+  cursor: pointer;
+}
+.app__button--red {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.app__tab:focus-visible,
+.app__input:focus-visible,
+.app__button:focus-visible,
+.app__ambient input:focus-visible {
+  outline: 2px solid #e8b98f;
+  outline-offset: 2px;
+}
+
+.app__ambient {
+  font-size: 12px;
+  color: #cdbfa8;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

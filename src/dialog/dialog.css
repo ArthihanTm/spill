@@ -1,0 +1,39 @@
+.dialog {
+  background: var(--dialog);
+  border: 1px solid var(--dialog-border);
+  padding: 10px 12px;
+  font-family: var(--font-type);
+  color: var(--paper);
+}
+
+.dialog__speaker {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #e8b98f;
+  margin-bottom: 4px;
+}
+
+/* Long answers scroll inside the box so the input row stays visible. */
+.dialog__text {
+  font-size: 15px;
+  line-height: 1.4;
+  min-height: 2.8em;
+  max-height: 7.5em;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.dialog__caret {
+  margin-left: 1px;
+  animation: dialog-caret 900ms steps(1) infinite;
+}
+@keyframes dialog-caret {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog__caret {
+    animation: none;
+  }
+}

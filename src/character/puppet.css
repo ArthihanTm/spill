@@ -1,0 +1,87 @@
+/* Only transform and opacity are animated (spec: performance on school laptops). */
+.puppet {
+  overflow: visible;
+}
+
+.puppet__figure,
+.puppet__jaw,
+.puppet__eyes,
+.puppet__brows,
+.puppet__sweat,
+.puppet__bang {
+  transform-box: fill-box;
+}
+
+/* idle and thinking: gentle sway, ~5 s */
+.puppet__figure {
+  transform-origin: 50% 100%;
+}
+.puppet[data-state='idle'] .puppet__figure,
+.puppet[data-state='thinking'] .puppet__figure {
+  animation: puppet-sway 5s ease-in-out infinite;
+}
+@keyframes puppet-sway {
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+/* thinking: looks away */
+.puppet__eyes,
+.puppet__brows {
+  transition: transform 300ms ease;
+}
+.puppet[data-state='thinking'] .puppet__eyes,
+.puppet[data-state='thinking'] .puppet__brows {
+  transform: translateX(4px);
+}
+
+/* talking: jaw flaps while text streams, 160 ms */
+.puppet[data-state='talking'] .puppet__jaw {
+  animation: puppet-jaw 160ms ease-in-out infinite alternate;
+}
+@keyframes puppet-jaw {
+  to {
+    transform: translateY(7px);
+  }
+}
+
+/* shock: shake 450 ms, sweat drop and "!" mark */
+.puppet__sweat,
+.puppet__bang {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.puppet[data-state='shock'] .puppet__sweat,
+.puppet[data-state='shock'] .puppet__bang {
+  opacity: 1;
+}
+.puppet[data-state='shock'] .puppet__figure {
+  animation: puppet-shake 450ms ease-in-out;
+}
+@keyframes puppet-shake {
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+/* Ambient off or reduced motion: no sway. Jaw and shock stay, they carry game information. */
+.no-ambient .puppet[data-state='idle'] .puppet__figure,
+.no-ambient .puppet[data-state='thinking'] .puppet__figure {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .puppet[data-state='idle'] .puppet__figure,
+  .puppet[data-state='thinking'] .puppet__figure {
+    animation: none;
+  }
+}
