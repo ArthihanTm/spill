@@ -33,5 +33,6 @@ npm install
 npm run dev      # Entwicklungsserver
 npm run build    # Typprüfung und Build nach dist/
 npm run lint     # Linting mit oxlint
+npm test         # Tests (Spiellogik und Fälle) mit vitest
 npm run preview  # Build lokal ansehen
 ```
