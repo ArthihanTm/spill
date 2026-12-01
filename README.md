@@ -17,8 +17,20 @@ Das Sprachmodell läuft lokal im Browser (WebLLM mit WebGPU). Kein Server, keine
 ## Technik
 
 - TypeScript
+- React mit Vite
 - WebLLM mit WebGPU (Modell wird am Anfang getestet)
 - Fälle als JSON-Dateien
 - Spielstand im Browser (localStorage)
 - Hosting auf GitHub Pages
-- UI-Framework noch offen
+
+## Entwicklung
+
+Voraussetzung: Node.js 22 oder neuer.
+
+```bash
+npm install
+npm run dev      # Entwicklungsserver
+npm run build    # Typprüfung und Build nach dist/
+npm run lint     # Linting mit oxlint
+npm run preview  # Build lokal ansehen
+```

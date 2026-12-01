@@ -8,3 +8,6 @@ dist/
 Thumbs.db
 .vscode/
 .idea/
+dist-ssr/
+*.local
+npm-debug.log*
