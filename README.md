@@ -36,3 +36,13 @@ npm run lint     # Linting mit oxlint
 npm test         # Tests (Spiellogik und Fälle) mit vitest
 npm run preview  # Build lokal ansehen
 ```
+
+## Online
+
+- Spiel: https://arthihantm.github.io/spill/
+- Modelltest (Etappe 0): https://arthihantm.github.io/spill/modeltest.html — lädt ein WebLLM-Modell, stellt die Fragen aus
+  [`docs/modelltest.md`](docs/modelltest.md) und erzeugt eine Ergebniszeile für die Tabelle dort. Lokal unter
+  `http://localhost:5173/spill/modeltest.html`.
+
+Jeder Push auf `main` wird automatisch getestet, gebaut und auf GitHub Pages veröffentlicht
+(`.github/workflows/deploy.yml`).

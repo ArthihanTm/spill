@@ -1,0 +1,144 @@
+:root {
+  color-scheme: light dark;
+  --mt-bg: #f6f3ec;
+  --mt-fg: #1b1714;
+  --mt-muted: #6b5b40;
+  --mt-box: #fffdf8;
+  --mt-border: #d8cdb8;
+  --mt-ok: #2f6b2f;
+  --mt-bad: #8e2a1e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mt-bg: #1b1714;
+    --mt-fg: #efe6d2;
+    --mt-muted: #b5a88f;
+    --mt-box: #262019;
+    --mt-border: #4a3b30;
+    --mt-ok: #8fc98f;
+    --mt-bad: #f09595;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--mt-bg);
+  color: var(--mt-fg);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+.mt {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+.mt h1 {
+  margin: 0 0 4px;
+}
+.mt h2 {
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+.mt__lead,
+.mt__muted {
+  color: var(--mt-muted);
+}
+.mt__muted {
+  font-size: 13px;
+}
+
+.mt__box {
+  background: var(--mt-box);
+  border: 1px solid var(--mt-border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.mt__ok {
+  color: var(--mt-ok);
+}
+.mt__bad {
+  color: var(--mt-bad);
+}
+
+.mt__models {
+  border: none;
+  padding: 0;
+  margin: 0 0 12px;
+  display: grid;
+  gap: 6px;
+}
+.mt__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.mt button {
+  font: inherit;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--mt-border);
+  background: var(--mt-bg);
+  color: var(--mt-fg);
+  cursor: pointer;
+}
+.mt button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.mt__row {
+  display: flex;
+  gap: 8px;
+}
+
+.mt__progress {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.mt__progress progress {
+  width: 100%;
+}
+
+.mt__turns {
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+}
+.mt__turn {
+  border-top: 1px solid var(--mt-border);
+  padding-top: 10px;
+}
+.mt__a {
+  margin: 6px 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--mt-border);
+  white-space: pre-wrap;
+}
+.mt__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--mt-muted);
+}
+
+.mt__check {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 8px 0;
+}
+.mt__out {
+  width: 100%;
+  box-sizing: border-box;
+  font: 13px/1.4 ui-monospace, monospace;
+  margin-bottom: 8px;
+}
