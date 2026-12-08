@@ -84,7 +84,7 @@ export function ModelTestPage() {
     setProgress({ text: 'Starte…', value: 0 })
     try {
       const cached = await hasModelInCache(modelId)
-      const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })
+      const worker = new Worker(new URL('../llm/worker.ts', import.meta.url), { type: 'module' })
       workerRef.current = worker
       const started = performance.now()
       const engine = await CreateWebWorkerMLCEngine(worker, modelId, {
