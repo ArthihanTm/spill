@@ -43,6 +43,14 @@ describe('InterrogationScreen', () => {
     expect(tabs[0]).toHaveAttribute('aria-selected', 'true')
   })
 
+  it('shows the paper stage with the suspect as a paper puppet', async () => {
+    const { user, container } = setup()
+    expect(container.querySelector('.scene--paper')).not.toBeNull()
+    expect(container.querySelector('.puppet image')).toHaveAttribute('href', expect.stringContaining('daniel'))
+    await user.click(screen.getByRole('tab', { name: caseData.characters[2].name }))
+    expect(container.querySelector('.puppet image')).toHaveAttribute('href', expect.stringContaining('victor'))
+  })
+
   it('shows who is being questioned and their role', () => {
     setup()
     expect(screen.getByText(caseData.characters[0].name.toUpperCase())).toBeInTheDocument()

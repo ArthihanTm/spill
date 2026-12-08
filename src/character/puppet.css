@@ -42,7 +42,7 @@
 }
 @keyframes puppet-jaw {
   to {
-    transform: translateY(7px);
+    transform: translateY(var(--jaw-drop, 7px));
   }
 }
 

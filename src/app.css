@@ -1,5 +1,6 @@
 .app {
-  max-width: 960px;
+  /* The 16:9 stage plus dialog and input must fit a small laptop screen. */
+  max-width: min(960px, calc((100vh - 250px) * 16 / 9));
   margin: 24px auto;
   background: var(--ink);
   font-family: var(--font-type);

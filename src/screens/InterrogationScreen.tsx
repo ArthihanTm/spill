@@ -9,6 +9,8 @@ import { expressionFor, lookFor } from '../game/appearance'
 import { useInterrogation } from '../game/useInterrogation'
 import type { Case } from '../game/types'
 import type { ChatEngine } from '../llm/engine'
+import { paperCast } from '../paper/cast'
+import { PaperStage } from '../paper/PaperStage'
 import '../app.css'
 
 export interface InterrogationScreenProps {
@@ -24,6 +26,9 @@ export function InterrogationScreen({ caseData, engine }: InterrogationScreenPro
   const { ambient, setAmbient } = useAmbient()
   const blinking = useBlink(true)
   const suspect = caseData.characters.find((c) => c.id === activeId)!
+  const expression = expressionFor(suspect, game.characterStates[activeId])
+  const puppetState = toPuppetState(answer.phase, false)
+  const table = tableTime(interrogation.questionsAsked(activeId))
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
@@ -49,13 +54,22 @@ export function InterrogationScreen({ caseData, engine }: InterrogationScreenPro
         ))}
       </div>
 
-      <InterrogationScene
-        look={lookFor(caseData, activeId)}
-        expression={expressionFor(suspect, game.characterStates[activeId])}
-        state={toPuppetState(answer.phase, false)}
-        blinking={blinking}
-        table={tableTime(interrogation.questionsAsked(activeId))}
-      />
+      {paperCast[activeId] ? (
+        <PaperStage
+          art={paperCast[activeId]}
+          expression={expression}
+          state={puppetState}
+          table={table}
+        />
+      ) : (
+        <InterrogationScene
+          look={lookFor(caseData, activeId)}
+          expression={expression}
+          state={puppetState}
+          blinking={blinking}
+          table={table}
+        />
+      )}
 
       <p className="app__role">
         {suspect.role}, {suspect.age}. {suspect.description}
