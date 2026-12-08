@@ -17,7 +17,8 @@ function recordingEngine(wordMs = 0) {
     reply: (messages) => {
       calls.push(messages)
       n += 1
-      return fakeStream(`Answer ${n}.`, { thinkMs: 0, wordMs })
+      // With a word delay the answer is long, so a test can act while it is still coming.
+      return fakeStream(`Answer ${n}.${wordMs > 0 ? ' And so on.'.repeat(40) : ''}`, { thinkMs: 0, wordMs })
     },
     interrupt: vi.fn(),
   }
