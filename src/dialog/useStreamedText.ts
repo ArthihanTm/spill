@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useSyncExternalStore } from 'react'
 
 export type StreamPhase = 'idle' | 'thinking' | 'talking' | 'done'
 
@@ -8,51 +8,52 @@ export interface StreamedText {
   error: boolean
 }
 
-interface Tagged extends StreamedText {
-  stream: AsyncIterable<string> | null
+interface Entry {
+  snapshot: StreamedText
+  listeners: Set<() => void>
 }
 
-const start = (stream: AsyncIterable<string> | null): Tagged => ({
-  stream,
-  text: '',
-  phase: stream ? 'thinking' : 'idle',
-  error: false,
-})
+const IDLE: StreamedText = { text: '', phase: 'idle', error: false }
+const entries = new WeakMap<AsyncIterable<string>, Entry>()
 
 /**
- * Collects the chunks of a text stream (e.g. a language model answer).
- * A new stream resets the text; chunks from a replaced stream are ignored.
+ * Reads a stream exactly once, the first time anyone asks for it, and keeps what it produced.
+ * An async generator cannot be iterated twice, so a remount (StrictMode, Fast Refresh) must not start over.
+ */
+function entryFor(stream: AsyncIterable<string>): Entry {
+  const existing = entries.get(stream)
+  if (existing) return existing
+  const entry: Entry = { snapshot: { text: '', phase: 'thinking', error: false }, listeners: new Set() }
+  entries.set(stream, entry)
+  const update = (next: Partial<StreamedText>) => {
+    entry.snapshot = { ...entry.snapshot, ...next }
+    entry.listeners.forEach((l) => l())
+  }
+  void (async () => {
+    try {
+      for await (const chunk of stream) update({ text: entry.snapshot.text + chunk, phase: 'talking' })
+      update({ phase: 'done' })
+    } catch {
+      update({ phase: 'done', error: true })
+    }
+  })()
+  return entry
+}
+
+/**
+ * Text of a stream (e.g. a language model answer) as it arrives.
+ * A new stream shows its own text at once; a replaced stream is no longer shown.
+ * Replacing a stream does not stop it: whoever produces it (the model) must be interrupted separately.
  */
 export function useStreamedText(stream: AsyncIterable<string> | null): StreamedText {
-  const [state, setState] = useState<Tagged>(() => start(stream))
-
-  useEffect(() => {
-    if (!stream) return
-    let current = true
-    const iterator = stream[Symbol.asyncIterator]()
-    const update = (fn: (s: Tagged) => Tagged) =>
-      setState((s) => fn(s.stream === stream ? s : start(stream)))
-
-    ;(async () => {
-      try {
-        for (;;) {
-          const next = await iterator.next()
-          if (!current) return
-          if (next.done) break
-          update((s) => ({ ...s, text: s.text + next.value, phase: 'talking' }))
-        }
-        update((s) => ({ ...s, phase: 'done' }))
-      } catch {
-        if (current) update((s) => ({ ...s, phase: 'done', error: true }))
-      }
-    })()
-
-    return () => {
-      current = false
-      void iterator.return?.()
-    }
-  }, [stream])
-
-  const view = state.stream === stream ? state : start(stream)
-  return { text: view.text, phase: view.phase, error: view.error }
+  const subscribe = useCallback(
+    (onChange: () => void) => {
+      if (!stream) return () => {}
+      const entry = entryFor(stream)
+      entry.listeners.add(onChange)
+      return () => entry.listeners.delete(onChange)
+    },
+    [stream],
+  )
+  return useSyncExternalStore(subscribe, () => (stream ? entryFor(stream).snapshot : IDLE))
 }

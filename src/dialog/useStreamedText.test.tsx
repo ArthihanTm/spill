@@ -1,9 +1,29 @@
 import { describe, it, expect } from 'vitest'
+import { StrictMode, type ReactNode } from 'react'
 import { renderHook, waitFor, act } from '@testing-library/react'
 import { useStreamedText } from './useStreamedText'
 import { controlledStream } from '../test/controlledStream'
+import { fakeStream } from '../demo/fakeStream'
 
 describe('useStreamedText', () => {
+  it('delivers the whole answer when React mounts the effect twice (StrictMode) with a stream from the start', async () => {
+    const stream = fakeStream('I was home all night.', { thinkMs: 0, wordMs: 0 })
+    const wrapper = ({ children }: { children: ReactNode }) => <StrictMode>{children}</StrictMode>
+    const { result } = renderHook(() => useStreamedText(stream), { wrapper })
+    await waitFor(() => expect(result.current.phase).toBe('done'))
+    expect(result.current.text).toBe('I was home all night.')
+  })
+
+  it('shows the same text again when a stream is re-subscribed after it finished', async () => {
+    const stream = fakeStream('Fine.', { thinkMs: 0, wordMs: 0 })
+    const first = renderHook(() => useStreamedText(stream))
+    await waitFor(() => expect(first.result.current.phase).toBe('done'))
+    first.unmount()
+    const second = renderHook(() => useStreamedText(stream))
+    await waitFor(() => expect(second.result.current.phase).toBe('done'))
+    expect(second.result.current.text).toBe('Fine.')
+  })
+
   it('is idle without a stream', () => {
     const { result } = renderHook(() => useStreamedText(null))
     expect(result.current).toEqual({ text: '', phase: 'idle', error: false })
