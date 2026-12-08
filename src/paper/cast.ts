@@ -11,8 +11,10 @@ export interface PaperCharacter {
   heads: Record<Expression, string>
   jaws: Record<Expression, string>
   mouth: string
-  /** How far the jaw drops when talking, in picture pixels. */
-  jawDrop: number
+  /** Centre of the brass pin the jaw turns around, in picture pixels. */
+  pin: { x: number; y: number }
+  /** How far the jaw turns open while talking, in degrees: positive (clockwise) when the pin is on the left. */
+  jawTurn: number
 }
 
 const files = import.meta.glob('../assets/paper/*/*.webp', {
@@ -29,18 +31,23 @@ const url = (id: string, name: string) => {
 
 const EXPRESSIONS: Expression[] = ['neutral', 'nervous', 'angry', 'caught']
 
-function character(id: string, width: number, height: number): PaperCharacter {
+const JAW_OPEN_DEG = 6
+
+function character(id: string, width: number, height: number, pin: { x: number; y: number }): PaperCharacter {
   const per = (part: string) =>
     Object.fromEntries(EXPRESSIONS.map((e) => [e, url(id, `${e}-${part}`)])) as Record<Expression, string>
-  return { width, height, heads: per('head'), jaws: per('jaw'), mouth: url(id, 'mouth'), jawDrop: 10 }
+  // The jaw hangs from the pin: a pin on the left opens clockwise, a pin on the right anticlockwise.
+  const jawTurn = pin.x < width / 2 ? JAW_OPEN_DEG : -JAW_OPEN_DEG
+  return { width, height, heads: per('head'), jaws: per('jaw'), mouth: url(id, 'mouth'), pin, jawTurn }
 }
 
 /** Paper art for the suspects of "The Ashford Emerald", by character id. */
 export const paperCast: Record<CharacterId, PaperCharacter> = {
-  victor: character('victor', 468, 652),
-  daniel: character('daniel', 417, 763),
-  clara: character('clara', 433, 794),
-  sophie: character('sophie', 402, 736),
+  // Pin centres measured on the pictures (design/figuren).
+  victor: character('victor', 468, 652, { x: 168, y: 361 }),
+  daniel: character('daniel', 417, 763, { x: 152, y: 370 }),
+  clara: character('clara', 433, 794, { x: 322, y: 384 }),
+  sophie: character('sophie', 402, 736, { x: 268, y: 316 }),
 }
 
 export const stageArt = {

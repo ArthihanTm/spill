@@ -16,10 +16,12 @@ export interface PaperPuppetProps {
 /** A puppet made of paper pictures: the same states and animations as the drawn puppet. */
 export function PaperPuppet({ art, expression, state, x, y, width, height }: PaperPuppetProps) {
   const { width: w, height: h } = art
-  const style = { '--jaw-drop': `${art.jawDrop}px` } as CSSProperties
+  const style = { '--jaw-turn': `${art.jawTurn}deg` } as CSSProperties
+  // The jaw turns around the brass pin, given in the puppet's own picture coordinates.
+  const jawStyle: CSSProperties = { transformBox: 'view-box', transformOrigin: `${art.pin.x}px ${art.pin.y}px` }
   return (
     <svg
-      className="puppet"
+      className="puppet puppet--paper"
       viewBox={`0 0 ${w} ${h}`}
       x={x}
       y={y}
@@ -34,7 +36,7 @@ export function PaperPuppet({ art, expression, state, x, y, width, height }: Pap
       <g className="puppet__figure">
         <image href={art.mouth} width={w} height={h} />
         <image href={art.heads[expression]} width={w} height={h} />
-        <g className="puppet__jaw">
+        <g className="puppet__jaw" style={jawStyle}>
           <image href={art.jaws[expression]} width={w} height={h} />
         </g>
       </g>

@@ -43,14 +43,36 @@ describe('PaperPuppet', () => {
     expect(c.querySelector('.puppet__jaw image')).toHaveAttribute('href', paperCast.victor.jaws.nervous)
   })
 
-  it('exposes state and expression for the animations and sets how far the jaw drops', () => {
+  it('exposes state and expression for the animations', () => {
     const c = inSvg(<PaperPuppet art={paperCast.clara} expression="caught" state="talking" />)
     const svg = c.querySelector('svg.puppet')!
+    expect(svg).toHaveClass('puppet--paper')
     expect(svg).toHaveAttribute('data-state', 'talking')
     expect(svg).toHaveAttribute('data-expression', 'caught')
     expect(svg).toHaveAttribute('viewBox', `0 0 ${paperCast.clara.width} ${paperCast.clara.height}`)
-    expect((svg as SVGElement).style.getPropertyValue('--jaw-drop')).toBe(`${paperCast.clara.jawDrop}px`)
     expect(c.querySelector('.puppet__bang')).not.toBeNull()
+  })
+
+  it('turns the jaw around the brass pin', () => {
+    const c = inSvg(<PaperPuppet art={paperCast.victor} expression="neutral" state="talking" />)
+    const jaw = c.querySelector<SVGGElement>('.puppet__jaw')!
+    expect(jaw.style.transformOrigin).toBe(`${paperCast.victor.pin.x}px ${paperCast.victor.pin.y}px`)
+    expect(jaw.style.transformBox).toBe('view-box')
+  })
+
+  it('opens clockwise when the pin is on the left and anticlockwise when it is on the right', () => {
+    for (const [id, sign] of [
+      ['victor', 1],
+      ['daniel', 1],
+      ['clara', -1],
+      ['sophie', -1],
+    ] as const) {
+      const art = paperCast[id]
+      expect(Math.sign(art.jawTurn), id).toBe(sign)
+      expect(art.pin.x < art.width / 2, id).toBe(sign === 1)
+      const c = inSvg(<PaperPuppet art={art} expression="neutral" state="talking" />)
+      expect(c.querySelector<SVGElement>('svg.puppet')!.style.getPropertyValue('--jaw-turn'), id).toBe(`${art.jawTurn}deg`)
+    }
   })
 })
 

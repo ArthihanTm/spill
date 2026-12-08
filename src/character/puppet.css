@@ -46,6 +46,16 @@
   }
 }
 
+/* Paper puppets: the jaw turns around its brass pin (origin set inline) instead of sliding. */
+.puppet--paper[data-state='talking'] .puppet__jaw {
+  animation-name: puppet-jaw-turn;
+}
+@keyframes puppet-jaw-turn {
+  to {
+    transform: rotate(var(--jaw-turn, 6deg));
+  }
+}
+
 /* shock: shake 450 ms, sweat drop and "!" mark */
 .puppet__sweat,
 .puppet__bang {
