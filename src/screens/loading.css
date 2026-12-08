@@ -1,0 +1,103 @@
+.loading {
+  max-width: 560px;
+  margin: 12vh auto 0;
+  padding: 0 16px;
+  font-family: var(--font-type);
+  color: var(--paper);
+  text-align: center;
+}
+
+.loading__title {
+  font-size: 48px;
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+
+.loading__case {
+  color: #e8b98f;
+  margin: 4px 0 40px;
+}
+
+/* A stack of paper case files that fills up as the model downloads. */
+.loading__stack {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  height: 112px;
+  margin-bottom: 16px;
+}
+.loading__file {
+  width: 160px;
+  height: 12px;
+  margin-top: 2px;
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  opacity: 0;
+  transform: translateY(-24px) rotate(-2deg);
+  transition:
+    opacity 300ms ease,
+    transform 300ms ease;
+}
+.loading__file:nth-child(even) {
+  transform: translateY(-24px) rotate(2deg);
+}
+.loading__file--in,
+.loading__file--in:nth-child(even) {
+  opacity: 1;
+  transform: translateY(0) rotate(-1deg);
+}
+.loading__file--in:nth-child(3n) {
+  background: #d8c9a8;
+  transform: translateY(0) rotate(1.5deg);
+}
+
+.loading__label {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+
+.loading__bar {
+  height: 6px;
+  background: #3a332c;
+  overflow: hidden;
+}
+.loading__bar span {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transform-origin: 0 50%;
+  transition: transform 300ms ease;
+}
+
+.loading__detail,
+.loading__hint {
+  font-size: 12px;
+  color: #cdbfa8;
+  margin: 10px 0 0;
+}
+.loading__hint {
+  color: #8c7a55;
+}
+
+.loading__problem p {
+  line-height: 1.5;
+}
+.loading__demo {
+  font: inherit;
+  padding: 8px 14px;
+  border: none;
+  background: var(--red);
+  color: var(--paper);
+  cursor: pointer;
+}
+.loading__demo:focus-visible {
+  outline: 2px solid #e8b98f;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading__file,
+  .loading__bar span {
+    transition: none;
+  }
+}

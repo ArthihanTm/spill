@@ -90,3 +90,9 @@
   align-items: center;
   gap: 6px;
 }
+
+.app__role {
+  margin: 0 10px;
+  font-size: 13px;
+  color: #cdbfa8;
+}
