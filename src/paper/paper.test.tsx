@@ -53,11 +53,16 @@ describe('PaperPuppet', () => {
     expect(c.querySelector('.puppet__bang')).not.toBeNull()
   })
 
-  it('turns the jaw around the brass pin', () => {
-    const c = inSvg(<PaperPuppet art={paperCast.victor} expression="neutral" state="talking" />)
-    const jaw = c.querySelector<SVGGElement>('.puppet__jaw')!
-    expect(jaw.style.transformOrigin).toBe(`${paperCast.victor.pin.x}px ${paperCast.victor.pin.y}px`)
-    expect(jaw.style.transformBox).toBe('view-box')
+  it('turns the jaw around the brass pin of the shown expression', () => {
+    for (const e of EXPRESSIONS) {
+      const c = inSvg(<PaperPuppet art={paperCast.daniel} expression={e} state="talking" />)
+      const jaw = c.querySelector<SVGGElement>('.puppet__jaw')!
+      const pin = paperCast.daniel.pins[e]
+      expect(jaw.style.transformOrigin, e).toBe(`${pin.x}px ${pin.y}px`)
+      expect(jaw.style.transformBox).toBe('view-box')
+    }
+    // The pin moves between Daniel's pictures, so the expressions really need their own pivot.
+    expect(paperCast.daniel.pins.angry).not.toEqual(paperCast.daniel.pins.neutral)
   })
 
   it('opens clockwise when the pin is on the left and anticlockwise when it is on the right', () => {
@@ -69,7 +74,7 @@ describe('PaperPuppet', () => {
     ] as const) {
       const art = paperCast[id]
       expect(Math.sign(art.jawTurn), id).toBe(sign)
-      expect(art.pin.x < art.width / 2, id).toBe(sign === 1)
+      expect(art.pins.neutral.x < art.width / 2, id).toBe(sign === 1)
       const c = inSvg(<PaperPuppet art={art} expression="neutral" state="talking" />)
       expect(c.querySelector<SVGElement>('svg.puppet')!.style.getPropertyValue('--jaw-turn'), id).toBe(`${art.jawTurn}deg`)
     }
