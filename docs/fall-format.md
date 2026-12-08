@@ -46,7 +46,8 @@ Darf die Lösung nicht verraten.
 | `secrets` | Was die Figur weiss, aber nicht von sich aus sagt (siehe unten). |
 | `lies` | Was die Figur falsch behauptet, und ab welchem Zustand sie damit aufhört. |
 | `initialState` | Zustand am Anfang, muss in `states` vorkommen. |
-| `states` | Mögliche Zustände. Sobald die Figur einen Zustand erreicht, wird sein `prompt` an ihren Prompt angehängt und bleibt auch in späteren Zuständen drin (`statePrompts`). So vergisst die Figur nicht, was sie schon zugegeben hat. |
+| `states` | Mögliche Zustände. Sobald die Figur einen Zustand erreicht, wird sein `prompt` an ihren Prompt angehängt und bleibt auch in späteren Zuständen drin (`statePrompts`). So vergisst die Figur nicht, was sie schon zugegeben hat. Optional pro Zustand: `expression` (`neutral`, `nervous`, `angry`, `caught`) für das Gesicht der Puppe. Ohne Angabe: `neutral` im Anfangszustand, sonst `nervous`. |
+| `look` | Optional. Aussehen der Papierpuppe: `body`, `head`, `hair`, `eyes`, `jaw`, `accessories` und `colors` (`skin`, `hair`, `clothes`, `accent`). Mögliche Teile stehen in `src/character/parts/`. Ohne Angabe bekommt jede Figur ein eigenes Standard-Aussehen. |
 
 **Geheimnis (`secrets[]`)**
 

@@ -3,6 +3,8 @@
 // The types avoid string-literal unions on purpose: an imported JSON file can then be assigned
 // to `Case` directly, so `tsc` already checks the shape of every case file at build time.
 
+import type { CharacterLook } from '../character/types'
+
 export type CharacterId = string
 export type EvidenceId = string
 export type StateId = string
@@ -48,6 +50,12 @@ export interface Character {
   /** State the character starts in. Must be one of `states`. */
   initialState: StateId
   states: CharacterState[]
+
+  /**
+   * Optional look of the paper puppet (see CharacterLook in src/character/types.ts and the design spec).
+   * Without it the game picks a default look.
+   */
+  look?: CharacterLook
 }
 
 /**
@@ -78,6 +86,11 @@ export interface CharacterState {
   description: string
   /** Added to the character's prompt once they reach this state, and kept after later states (see `statePrompts`). Empty for the initial state. */
   prompt: string
+  /**
+   * Optional face of the puppet in this state: "neutral", "nervous", "angry" or "caught".
+   * Without it: neutral in the initial state, nervous in every later one.
+   */
+  expression?: string
 }
 
 export interface Evidence {
