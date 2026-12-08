@@ -1,0 +1,22 @@
+{
+  "id": "midnight-clock",
+  "title": "The Midnight Clock",
+  "intro": {"setting":"A small museum after closing.","crime":"The museum's rare clock disappeared during a power cut.","task":"Question the staff, collect evidence and identify the thief."},
+  "characters": [
+    {"id":"maya","name":"Maya Chen","role":"Curator","age":42,"description":"The careful curator of the museum.","personality":"Precise and calm.","speechStyle":"Formal, concise English.","behaviour":"Helpful but protective of the collection.","knowledge":["The clock was locked in the east display at 20:00.","The power failed at 21:10."],"secrets":[],"lies":[],"initialState":"default","states":[{"id":"default","description":"Calm curator.","prompt":""}]},
+    {"id":"owen","name":"Owen Blake","role":"Guard","age":58,"description":"The museum's night guard.","personality":"Proud and nervous.","speechStyle":"Short, defensive English.","behaviour":"Insists he followed procedure.","knowledge":["The west corridor camera stopped during the power cut."],"secrets":[{"id":"break","fact":"Owen left the security desk for five minutes during the power cut.","inStates":["admits"]}],"lies":[{"id":"desk","topic":"his location","claim":"I stayed at the security desk all evening.","truth":"Owen left the desk for five minutes during the power cut.","droppedIn":["admits"]}],"initialState":"default","states":[{"id":"default","description":"Denies leaving the desk.","prompt":""},{"id":"admits","description":"Admits leaving after seeing the access log.","prompt":"You admit that you left the security desk for five minutes during the power cut."}]},
+    {"id":"lena","name":"Lena Ortiz","role":"Restorer","age":35,"description":"A restorer working on a nearby painting.","personality":"Observant and direct.","speechStyle":"Warm, clear English.","behaviour":"Answers questions honestly.","knowledge":["She heard a trolley roll toward the loading door at 21:15."],"secrets":[],"lies":[],"initialState":"default","states":[{"id":"default","description":"Helpful restorer.","prompt":""}]}
+  ],
+  "evidence": [
+    {"id":"access_log","name":"Access log","description":"The guard's desk was unattended at 21:12.","location":"Security desk","availableFromStart":true},
+    {"id":"trolley_mark","name":"Trolley mark","description":"A fresh mark leads toward the loading door.","location":"East display","availableFromStart":false},
+    {"id":"loading_key","name":"Loading key","description":"A key was found in Owen's locker.","location":"Locker room","availableFromStart":false}
+  ],
+  "rules": [
+    {"id":"log_owen","evidence":"access_log","character":"owen","setState":"admits","revealsEvidence":["trolley_mark"],"reaction":"Owen looks at the log and goes pale."},
+    {"id":"mark_lena","evidence":"trolley_mark","character":"lena","revealsEvidence":["loading_key"],"reaction":"Lena points toward the loading door."},
+    {"id":"key_owen","evidence":"loading_key","character":"owen","reaction":"Owen refuses to explain the key."}
+  ],
+  "solution":{"culprit":"owen","requiredEvidence":["access_log","loading_key"],"motive":"Owen planned to sell the clock.","method":"He used the loading door during the power cut.","timeline":[{"time":"21:10","event":"The power fails."},{"time":"21:15","event":"The clock leaves through the loading door."}]},
+  "resolution":{"solved":"Owen confesses after the access log and loading key are shown.","insufficientEvidence":"You identify Owen, but cannot prove how the clock left.","wrongSuspect":{"maya":"Maya is shocked and denies taking the clock.","lena":"Lena is innocent and points to the guard's access log."}}
+}

@@ -41,4 +41,5 @@ export const forbiddenFacts: Record<string, RegExp[]> = {
     /bankrupt/i,
     /promised the emerald/i,
   ],
+  'midnight-clock': [/planned to sell/i, /loading door during the power cut/i],
 }
